@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In | Capital One</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="topbar__mark">capital&nbsp;one</span>
+  <span class="topbar__pill">Verified</span>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="signin-title">
+    <!-- Logo / swoosh -->
+    <svg class="logo" viewBox="0 0 240 62" role="img" aria-label="Capital One">
+      <defs>
+        <linearGradient id="sw" x1="0" x2="1">
+          <stop offset="0"   stop-color="#004977"/>
+          <stop offset=".65" stop-color="#0072CE"/>
+          <stop offset="1"   stop-color="#E8730C"/>
+        </linearGradient>
+      </defs>
+      <path d="M6 24C46 5 104 1 162 11" fill="none"
+            stroke="url(#sw)" stroke-width="7" stroke-linecap="round"/>
+      <text x="4" y="54" fill="#0B2340" font-size="27" font-weight="700"
+            letter-spacing="-0.5" font-family="inherit">Capital One</text>
+    </svg>
+
+    <h1 id="signin-title">Sign in to your account</h1>
+    <p class="sub">Use your Capital One username and password.</p>
+
+    <div class="alert" id="alert" hidden></div>
+
+    <form id="signin" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text"
+               autocomplete="username" spellcheck="false"
+               autocapitalize="off" required>
+        <small class="err" data-for="username"></small>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw">
+          <input id="password" name="password" type="password"
+                 autocomplete="current-password" required>
+          <button type="button" class="pw__eye" id="toggle"
+                  aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+        <small class="err" data-for="password"></small>
+      </div>
+
+      <label class="remember">
+        <input type="checkbox" id="remember" name="remember">
+        <span class="remember__box" aria-hidden="true"></span>
+        <span>Remember me on this device</span>
+      </label>
+
+      <button class="btn" type="submit" id="submit">Sign in</button>
+
+      <div class="links">
+        <a href="#">Forgot username?</a>
+        <a href="#">Forgot password?</a>
+        <a href="#">Enroll now</a>
+      </div>
+    </form>
+  </section>
+
+  <aside class="saved">
+    <h2>Saved login input</h2>
+    <p class="hint">Each submit is appended to <code>data/logins.jsonl</code>.</p>
+    <ul id="saved-list"><li class="hint">Nothing captured yet.</li></ul>
+  </aside>
+</main>
+
+<footer class="footer">
+  <a href="#">Privacy</a> · <a href="#">Security</a> · <a href="#">Terms of Service</a> ·
+  <span id="year"></span> Capital One
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
